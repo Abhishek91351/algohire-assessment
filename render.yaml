@@ -13,10 +13,7 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: WEB_ORIGIN
-        fromService:
-          type: web
-          name: parikshahub-web
-          property: host
+        value: https://parikshahub-web-19r7.onrender.com
   - type: web
     name: parikshahub-web
     runtime: static
@@ -24,7 +21,4 @@ services:
     staticPublishPath: apps/web/dist
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: parikshahub-api
-          property: host
+        value: https://parikshahub-api-uzc3.onrender.com
