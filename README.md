@@ -24,14 +24,14 @@ The application is designed around external adapters:
 - S3-compatible object storage: set `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, and `S3_SECRET_KEY`.
 - Local Docker Compose is provided only as a repeatable development fallback.
 
-## Render + Vercel deployment
+## Render deployment
 
 1. Push this project to a GitHub repository.
-2. In Render, create a Blueprint from that repository and set `DATABASE_URL` to a managed PostgreSQL URL (for example, Neon). Set `WEB_ORIGIN` to the deployed Vercel URL.
-3. In Vercel, import the same repository with the project root set to the repository root. Add `VITE_API_URL` set to the Render API URL, then deploy.
-4. Redeploy the frontend after setting `VITE_API_URL`; Vite embeds it at build time.
+2. In Render, create a Blueprint from that repository.
+3. Use a managed PostgreSQL URL (for example, Neon) for `DATABASE_URL`. Enter it in Render's secret field only; never commit it.
+4. The Blueprint creates the API and static frontend together, wiring API origin and frontend API URL.
 
-Deployment cannot be completed until the source repository and provider account are connected. Do not put database credentials in source control.
+The API and Neon database are configured for Singapore to keep their connection latency low. Render's free web service may sleep when idle.
 
 ## Test and scenarios
 

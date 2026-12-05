@@ -3,6 +3,7 @@ services:
     name: parikshahub-api
     runtime: node
     plan: free
+    region: singapore
     buildCommand: npm ci
     startCommand: npm run start -w apps/api
     healthCheckPath: /api/health
