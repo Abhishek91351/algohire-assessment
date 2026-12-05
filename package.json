@@ -1,0 +1,17 @@
+{
+  "name": "parikshahub",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "start": "npm run start -w apps/api",
+    "build": "npm run build -w apps/web",
+    "test": "node --test apps/api/test/*.test.js",
+    "scenario": "node scripts/scenario-runner.js",
+    "load": "node scripts/load-test.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: parikshahub-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run start -w apps/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
