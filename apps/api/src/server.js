@@ -10,9 +10,13 @@ const port = Number(process.env.PORT || 4000);
 const store = createStore();
 const state = store.state;
 
-app.use(cors({
-  origin: process.env.WEB_ORIGIN ? process.env.WEB_ORIGIN.split(',').map((origin) => origin.trim()) : true
-}));
+const allowedOrigins = process.env.WEB_ORIGIN
+  ? process.env.WEB_ORIGIN.split(',').map((origin) => {
+    const value = origin.trim();
+    return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  })
+  : true;
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '10mb' }));
 
 const now = () => new Date().toISOString();

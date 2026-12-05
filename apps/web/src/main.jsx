@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const API = import.meta.env.VITE_API_URL || '';
+const configuredApi = import.meta.env.VITE_API_URL || '';
+const API = configuredApi && !/^https?:\/\//i.test(configuredApi)
+  ? `https://${configuredApi}`
+  : configuredApi;
 
 async function api(path, options = {}) {
   const response = await fetch(`${API}${path}`, {

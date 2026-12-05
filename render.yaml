@@ -12,4 +12,18 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: WEB_ORIGIN
-        sync: false
+        fromService:
+          type: web
+          name: parikshahub-web
+          property: host
+  - type: web
+    name: parikshahub-web
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: apps/web/dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: parikshahub-api
+          property: host
