@@ -8,7 +8,7 @@ import { createStore } from './store.js';
 const app = express();
 const port = Number(process.env.PORT || 4000);
 const store = createStore();
-const { state } = store;
+const state = store.state;
 
 app.use(cors({
   origin: process.env.WEB_ORIGIN ? process.env.WEB_ORIGIN.split(',').map((origin) => origin.trim()) : true
@@ -45,7 +45,8 @@ app.use((req, _res, next) => {
 
 app.get('/api/health', (_req, res) => res.json({
   ok: true,
-  dataStore: process.env.DATABASE_URL ? 'postgresql-adapter-ready' : 'durable-json-fallback',
+  dataStore: store.dbStatus,
+  persistenceError: store.persistenceError,
   objectStore: process.env.S3_ENDPOINT ? 's3-compatible' : 'local-object-adapter',
   broker: process.env.BROKER_URL ? 'external-broker-ready' : 'in-process-event-bus',
   time: now()
@@ -383,4 +384,5 @@ if (fs.existsSync(distDir)) {
   app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
 }
 
+await store.initialize();
 app.listen(port, () => console.log(`ParikshaHub API listening on http://0.0.0.0:${port}`));
